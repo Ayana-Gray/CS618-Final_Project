@@ -6,13 +6,13 @@ import { useSocket } from '../contexts/SocketIOContext.jsx'
 
 export function Chat() {
   const { socket, status } = useSocket()
-  const [notifications, setNotifications] = useState([])
+  const [notification, setNotification] = useState([])
 
   useEffect(() => {
     if (!socket) return
 
     const handlePostCreated = ({ postId, title }) => {
-      setNotifications((current) => [{ postId, title }, ...current])
+      setNotification((current) => [{ postId, title }, ...current])
     }
 
     socket.on('post.created', handlePostCreated)
@@ -23,7 +23,7 @@ export function Chat() {
     <div style={{ padding: 8 }}>
       <Status />
 
-      {notifications.map(({ postId, title }) => (
+      {notification.map(({ postId, title }) => (
         <p key={postId}>
           New recipe posted: <Link to={`/posts/${postId}`}>{title}</Link>
         </p>
@@ -33,18 +33,3 @@ export function Chat() {
     </div>
   )
 }
-
-/*import { Status } from '../components/Status.jsx'
-import { ChatRoom } from '../components/ChatRoom.jsx'
-import { useSocket } from '../contexts/SocketIOContext.jsx'
-export function Chat() {
-  const { status } = useSocket()
-  return (
-    <div style={{ padding: 8 }}>
-      
-      <Status />
-     
-      {status === 'connected' && <ChatRoom />}
-    </div>
-  )
-}*/

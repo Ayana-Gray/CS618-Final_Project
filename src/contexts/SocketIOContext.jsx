@@ -19,14 +19,14 @@ export const SocketIOContextProvider = ({ children }) => {
         auth: { token },
       })
       socket.on('connect', () => {
-        setStatus('connected')
+        setStatus('Connected')
         setError(null)
       })
       socket.on('connect_error', (err) => {
         setStatus('error')
         setError(err)
       })
-      socket.on('disconnect', () => setStatus('disconnected'))
+      socket.on('disconnect', () => setStatus('Disconnected'))
       setSocket(socket)
     }
   }, [token, setSocket, setStatus, setError])
