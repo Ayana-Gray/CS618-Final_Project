@@ -44,7 +44,7 @@ export function postsRoutes(app, io) {
   app.post('/api/v1/posts', requireAuth, async (req, res) => {
     try {
       const post = await createPost(req.auth.sub, req.body)
-      io.emit('post.created', {
+      io.emit('post.notification', {
         postId: post._id.toString(),
         title: post.title,
       })

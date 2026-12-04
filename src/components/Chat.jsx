@@ -11,12 +11,12 @@ export function Chat() {
   useEffect(() => {
     if (!socket) return
 
-    const handlePostCreated = ({ postId, title }) => {
+    const handlePostNotification = ({ postId, title }) => {
       setNotification((current) => [{ postId, title }, ...current])
     }
 
-    socket.on('post.created', handlePostCreated)
-    return () => socket.off('post.created', handlePostCreated)
+    socket.on('post.notification', handlePostNotification)
+    return () => socket.off('post.notification', handlePostNotification)
   }, [socket])
 
   return (
